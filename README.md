@@ -1,5 +1,44 @@
 # VIctory on NVIDIA
 
+## VICORTY FTW release
+
+This public release is **VICORTY FTW** (`VICORTY-FTW`, `Victory NVIDIA`,
+`Portwatch`, `GTA VI Recomp`). It tracks the current NVIDIA upstream while
+preserving this release's tested Windows controller and resolution launchers.
+
+### Verified machine and test
+
+| Component | Verified value |
+| --- | --- |
+| CPU | Intel Core i7-11700F, 8 cores / 16 threads |
+| RAM | 15.8 GB usable (16 GB class) |
+| GPU | NVIDIA GeForce RTX 3060, 12,288 MiB VRAM |
+| NVIDIA driver | 617.42 |
+| Title profile | Xbox Series X |
+| Dump title version | 1.0.2.1 |
+
+The prior dump test bound all imports with **0 missing imports** and reached
+approximately **30 FPS** with accepted presents, zero dropped draws, and no
+crash file. The test was stopped intentionally; it is a compatibility baseline,
+not a promise for every PC or dump.
+
+### VICORTY FTW additions
+
+- `VICORTY-FTW-Gamepad.cmd`: controller-only mode, GameInput/XInput shim, and
+  1440p (`VICTORY_OUTPUT=2560x1440`).
+- `VICORTY-FTW-Gamepad-1080p.cmd`: the same verified controller setup at
+  1080p (`VICTORY_OUTPUT=1920x1080`).
+- The GameInput shim was verified to restore A/Y on a Microsoft `045E:0B13`
+  controller exposed by Windows as generic HID.
+- The accompanying offline mirror and bundle preserve branches, tags, and
+  history for re-upload if the public repository is removed.
+
+Compared with `trustno1-coder/VIctory-NVIDIA`, this release now includes the
+new upstream NVIDIA source plus the VICORTY FTW identity, tested-machine
+evidence, controller workaround, resolution launchers, Portwatch metadata, and
+offline recovery documentation. The update branch is based on upstream
+`b97efa7676fd67da32f7a4e55cf846034b6c117c`.
+
 > **Reporting a problem?** Please attach **both** logs from the run that went
 > wrong. Without them we can only guess. Paste `%LOCALAPPDATA%` into the address
 > bar of File Explorer for the default paths below. With `VICTORY_HOME` set,
